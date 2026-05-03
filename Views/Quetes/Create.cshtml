@@ -1,0 +1,101 @@
+@model QuestLog.Models.Quete
+
+@{
+    ViewData["Title"] = "Nouvelle quete";
+}
+
+<h1 class="h3 mb-3">Nouvelle quete</h1>
+
+<form asp-action="Create" class="card">
+    <div class="card-body row g-3">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="col-md-6">
+            <label asp-for="Titre" class="form-label"></label>
+            <input asp-for="Titre" class="form-control" />
+            <span asp-validation-for="Titre" class="text-danger"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="Difficulty" class="form-label">Difficulte</label>
+            <select asp-for="Difficulty" class="form-select">
+                @for (var i = 1; i <= 10; i++)
+                {
+                    <option value="@i">@i</option>
+                }
+            </select>
+            <span asp-validation-for="Difficulty" class="text-danger"></span>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Categorie</label>
+            <select asp-for="EstMathematique" class="form-select" id="categorySelect">
+                <option value="false">Culture</option>
+                <option value="true">Mathematique</option>
+            </select>
+        </div>
+        <div class="col-12 culture-fields">
+            <label asp-for="Description" class="form-label">Question / description</label>
+            <textarea asp-for="Description" rows="3" class="form-control" placeholder="Ex: Quelle ville est la capitale de la Tunisie ?"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="col-12 culture-fields">
+            <label class="form-label">Reponses de culture</label>
+            <div class="row g-2">
+                <div class="col-md-6">
+                    <input asp-for="ReponseA" class="form-control" placeholder="Reponse A" />
+                    <span asp-validation-for="ReponseA" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <input asp-for="ReponseB" class="form-control" placeholder="Reponse B" />
+                    <span asp-validation-for="ReponseB" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <input asp-for="ReponseC" class="form-control" placeholder="Reponse C" />
+                    <span asp-validation-for="ReponseC" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <input asp-for="ReponseD" class="form-control" placeholder="Reponse D" />
+                    <span asp-validation-for="ReponseD" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="BonneReponse" class="form-label">Bonne reponse</label>
+                    <select asp-for="BonneReponse" class="form-select">
+                        <option value="">Choisir</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                    </select>
+                    <span asp-validation-for="BonneReponse" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 math-fields">
+            <label class="form-label">Nombres autorises</label>
+            <input name="Nombres" class="form-control" placeholder="2,5,7" />
+        </div>
+        <div class="col-md-3 math-fields">
+            <label class="form-label">Operateurs</label>
+            <input name="Operateurs" class="form-control" value="+,-,*,/" />
+        </div>
+        <div class="col-md-6 math-fields">
+            <label class="form-label">Solution attendue</label>
+            <input name="SolutionAttendue" class="form-control" />
+        </div>
+    </div>
+    <div class="card-footer d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Retour</a>
+    </div>
+</form>
+
+<script>
+    const toggle = document.getElementById('categorySelect');
+    const fields = document.querySelectorAll('.math-fields');
+    const cultureFields = document.querySelectorAll('.culture-fields');
+    function syncQuestFields() {
+        const isMath = toggle.value === 'true';
+        fields.forEach(field => field.classList.toggle('d-none', !isMath));
+        cultureFields.forEach(field => field.classList.toggle('d-none', isMath));
+    }
+    toggle.addEventListener('change', syncQuestFields);
+    syncQuestFields();
+</script>

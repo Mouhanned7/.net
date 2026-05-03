@@ -1,0 +1,141 @@
+@model QuestLog.Models.ViewModels.ProfilJoueurViewModel
+
+@{
+    ViewData["Title"] = "Mon profil";
+    var progress = Model.Joueur.XPTotal % 100;
+}
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body">
+                <h1 class="h3">@Model.Joueur.Pseudo</h1>
+                <p class="text-muted mb-3">@Model.Joueur.Classe</p>
+                <div class="d-flex justify-content-between">
+                    <span>Niveau @Model.Joueur.Niveau</span>
+                    <span>@Model.Joueur.XPTotal XP</span>
+                </div>
+                <div class="progress mt-2">
+                    <div class="progress-bar" style="width:@progress%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="row g-3">
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <span class="text-muted small">Quetes terminees</span>
+                        <div class="h3 mb-0">@Model.Statistiques.NombreQuetesTerminees</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <span class="text-muted small">Mathematiques</span>
+                        <div class="h3 mb-0">@Model.Statistiques.NombreQuetesMathematiques</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <span class="text-muted small">Culturelles</span>
+                        <div class="h3 mb-0">@Model.Statistiques.NombreQuetesCulturelles</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <span class="text-muted small">Reussite</span>
+                        <div class="h3 mb-0">@Model.Statistiques.TauxReussite.ToString("0")%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Badges obtenus</h2>
+                @if (Model.Joueur.JoueurBadges.Any())
+                {
+                    <div class="d-flex flex-wrap gap-2">
+                        @foreach (var badge in Model.Joueur.JoueurBadges)
+                        {
+                            <span class="badge text-bg-warning">@badge.Badge?.Nom</span>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">Aucun badge obtenu.</p>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Favoris</h2>
+                @if (Model.Favoris.Any())
+                {
+                    <div class="list-group list-group-flush">
+                        @foreach (var favori in Model.Favoris)
+                        {
+                            <a class="list-group-item list-group-item-action px-0" asp-controller="Quetes" asp-action="Details" asp-route-id="@favori.QueteId">
+                                @favori.Quete?.Titre
+                            </a>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">Aucune quete favorite.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-body">
+        <h2 class="h5">Sessions recentes</h2>
+        @if (Model.SessionsRecentes.Any())
+        {
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Quete</th>
+                            <th>Date</th>
+                            <th>Score</th>
+                            <th>Duree</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var session in Model.SessionsRecentes)
+                        {
+                            <tr>
+                                <td>@session.Quete?.Titre</td>
+                                <td>@session.DateDebut.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>@session.ScoreObtenu</td>
+                                <td>@session.DureeMinutes min</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p class="text-muted mb-0">Aucune session terminee.</p>
+        }
+    </div>
+</div>

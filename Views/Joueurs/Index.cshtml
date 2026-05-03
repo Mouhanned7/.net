@@ -1,0 +1,45 @@
+@model IEnumerable<QuestLog.Models.Joueur>
+
+@{
+    ViewData["Title"] = "Joueurs";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Joueurs</h1>
+    <a class="btn btn-primary" asp-action="Create">Nouveau joueur</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Pseudo</th>
+                <th>Classe</th>
+                <th>Niveau</th>
+                <th>XP</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td class="fw-semibold">@item.Pseudo</td>
+                <td>@item.Classe</td>
+                <td>@item.Niveau</td>
+                <td>
+                    <div class="progress" style="height: 8px">
+                        <div class="progress-bar" style="width:@(item.XPTotal % 100)%"></div>
+                    </div>
+                    <span class="small text-muted">@item.XPTotal XP</span>
+                </td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@item.Id">Profil</a>
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@item.Id">Modifier</a>
+                    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

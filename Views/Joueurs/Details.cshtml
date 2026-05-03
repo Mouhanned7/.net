@@ -1,0 +1,52 @@
+@model QuestLog.Models.Joueur
+
+@{
+    ViewData["Title"] = "Profil joueur";
+    var progress = Model.XPTotal % 100;
+}
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body">
+                <h1 class="h3">@Model.Pseudo</h1>
+                <p class="text-muted mb-3">@Model.Classe</p>
+                <div class="d-flex justify-content-between">
+                    <span>Niveau @Model.Niveau</span>
+                    <span>@Model.XPTotal XP</span>
+                </div>
+                <div class="progress mt-2">
+                    <div class="progress-bar" style="width:@progress%"></div>
+                </div>
+            </div>
+            <div class="card-footer d-flex gap-2">
+                <a class="btn btn-primary" asp-controller="Quetes" asp-action="Index">Voir les quetes</a>
+                <a class="btn btn-outline-secondary" asp-action="Edit" asp-route-id="@Model.Id">Modifier</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <h2 class="h5">Badges obtenus</h2>
+        @if (Model.JoueurBadges.Any())
+        {
+            <div class="d-flex flex-wrap gap-2 mb-4">
+                @foreach (var badge in Model.JoueurBadges)
+                {
+                    <span class="badge text-bg-warning">@badge.Badge?.Icone @badge.Badge?.Nom</span>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-muted">Aucun badge obtenu.</p>
+        }
+
+        <h2 class="h5">Progression</h2>
+        <div class="card">
+            <div class="card-body">
+                <p class="mb-2">Ce joueur n'utilise plus d'historique d'accomplissements.</p>
+                <p class="text-muted mb-0">La progression repose maintenant sur l'XP total, le niveau et les badges obtenus.</p>
+            </div>
+        </div>
+    </div>
+</div>

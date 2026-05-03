@@ -1,0 +1,42 @@
+@model QuestLog.Models.Badge
+
+@{
+    ViewData["Title"] = "Supprimer badge";
+
+    string BadgeImage(string? value) => value switch
+    {
+        "(pi)" => "/images/badges/math.svg",
+        "(star)" => "/images/badges/curious.svg",
+        "(map)" => "/images/badges/culture.svg",
+        null or "" => "/images/badges/curious.svg",
+        _ => value.StartsWith("/") ? value : "/images/badges/curious.svg"
+    };
+}
+
+<div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+    <div>
+        <span class="eyebrow">Suppression</span>
+        <h1 class="h3 mb-1">Supprimer ce badge ?</h1>
+        <p class="text-muted mb-0">Cette action retire la distinction du catalogue.</p>
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Index">Retour</a>
+</div>
+
+<div class="card border-danger">
+    <div class="card-body">
+        <div class="d-flex align-items-start gap-3">
+            <img class="badge-image" src="@BadgeImage(Model.Icone)" alt="@Model.Nom" />
+            <div>
+                <h2 class="h5">@Model.Nom</h2>
+                <p class="text-muted mb-0">@Model.ConditionDeclencheur</p>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <form asp-action="Delete" class="d-flex flex-wrap gap-2">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Supprimer</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Annuler</a>
+        </form>
+    </div>
+</div>

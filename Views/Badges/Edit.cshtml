@@ -1,0 +1,48 @@
+@model QuestLog.Models.Badge
+
+@{
+    ViewData["Title"] = "Modifier badge";
+}
+
+<div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+    <div>
+        <span class="eyebrow">Edition</span>
+        <h1 class="h3 mb-1">Modifier @Model.Nom</h1>
+        <p class="text-muted mb-0">Ajustez le nom, l'icone ou la condition d'obtention.</p>
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Index">Retour</a>
+</div>
+
+<div class="card form-card">
+    <div class="card-body">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <label asp-for="Nom" class="form-label"></label>
+                    <input asp-for="Nom" class="form-control" />
+                    <span asp-validation-for="Nom" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Icone" class="form-label">Image</label>
+                    <input asp-for="Icone" class="form-control" />
+                    <span asp-validation-for="Icone" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="ConditionDeclencheur" class="form-label"></label>
+                    <textarea asp-for="ConditionDeclencheur" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="ConditionDeclencheur" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <a class="btn btn-outline-secondary" asp-action="Index">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Badge mathematique">
+  <rect width="128" height="128" rx="24" fill="#eef4ff"/>
+  <circle cx="64" cy="64" r="42" fill="#3157d5"/>
+  <path d="M39 47h50M64 33v62M42 83l44-38M42 45l44 38" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="64" cy="64" r="8" fill="#18a0a8"/>
+</svg>

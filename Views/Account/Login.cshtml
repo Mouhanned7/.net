@@ -1,0 +1,42 @@
+@model QuestLog.Models.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Connexion";
+}
+
+<div class="auth-shell">
+    <div class="auth-card card">
+        <div class="card-body p-4">
+            <div class="mb-4">
+                <span class="eyebrow">QuestLog</span>
+                <h1 class="h3 mb-1">Connexion</h1>
+                <p class="text-muted mb-0">Accedez a votre espace selon votre role.</p>
+            </div>
+
+            <form asp-action="Login" method="post">
+                <input asp-for="ReturnUrl" type="hidden" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" placeholder="admin@questlog.local" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Mot de passe</label>
+                    <input asp-for="Password" class="form-control" placeholder="Admin123!" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Se connecter</button>
+            </form>
+
+            <div class="demo-accounts mt-4">
+                <div class="small fw-semibold mb-2">Comptes demo</div>
+                <div class="small text-muted">Admin : admin@questlog.local / Admin123!</div>
+                <div class="small text-muted">Joueur : joueur@questlog.local / Joueur123!</div>
+            </div>
+        </div>
+    </div>
+</div>

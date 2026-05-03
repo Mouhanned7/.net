@@ -1,0 +1,143 @@
+is_global = true
+build_property.TargetFramework = net9.0
+build_property.TargetFramework = net9.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v9.0
+build_property.RootNamespace = QuestLog
+build_property.RootNamespace = QuestLog
+build_property.ProjectDir = C:\Users\mouha\Downloads\QuestLog-developahlem\QuestLog-developahlem\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\mouha\Downloads\QuestLog-developahlem\QuestLog-developahlem
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Account/AccessDenied.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxBY2Nlc3NEZW5pZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/AdminTools/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5Ub29sc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Badges/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFkZ2VzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Badges/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFkZ2VzXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Badges/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFkZ2VzXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Badges/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFkZ2VzXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Badges/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFkZ2VzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Home/Classement.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxDbGFzc2VtZW50LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Joueurs/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm91ZXVyc1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Joueurs/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm91ZXVyc1xEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Joueurs/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm91ZXVyc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Joueurs/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm91ZXVyc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Joueurs/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm91ZXVyc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Profil/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZmlsXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Quetes/Accomplir.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUXVldGVzXEFjY29tcGxpci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Quetes/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUXVldGVzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Quetes/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUXVldGVzXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Quetes/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUXVldGVzXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Quetes/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUXVldGVzXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Quetes/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUXVldGVzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mouha/Downloads/QuestLog-developahlem/QuestLog-developahlem/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-ggpvsbdqwg

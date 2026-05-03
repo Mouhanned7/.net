@@ -1,0 +1,43 @@
+@model QuestLog.Models.Badge
+
+@{
+    ViewData["Title"] = "Details badge";
+
+    string BadgeImage(string? value) => value switch
+    {
+        "(pi)" => "/images/badges/math.svg",
+        "(star)" => "/images/badges/curious.svg",
+        "(map)" => "/images/badges/culture.svg",
+        null or "" => "/images/badges/curious.svg",
+        _ => value.StartsWith("/") ? value : "/images/badges/curious.svg"
+    };
+}
+
+<div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+    <div>
+        <span class="eyebrow">Badge</span>
+        <h1 class="h3 mb-1">@Model.Nom</h1>
+        <p class="text-muted mb-0">Detail de la distinction et de sa condition d'obtention.</p>
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Index">Retour</a>
+</div>
+
+<div class="card detail-card">
+    <div class="card-body">
+        <div class="d-flex flex-column flex-md-row gap-4">
+            <img class="badge-image badge-image-lg" src="@BadgeImage(Model.Icone)" alt="@Model.Nom" />
+            <dl class="row flex-grow-1 mb-0">
+                <dt class="col-sm-4">Nom</dt>
+                <dd class="col-sm-8">@Model.Nom</dd>
+                <dt class="col-sm-4">Condition</dt>
+                <dd class="col-sm-8">@Model.ConditionDeclencheur</dd>
+                <dt class="col-sm-4">Image</dt>
+                <dd class="col-sm-8">@Model.Icone</dd>
+            </dl>
+        </div>
+    </div>
+    <div class="card-footer d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Modifier</a>
+        <a class="btn btn-outline-danger" asp-action="Delete" asp-route-id="@Model.Id">Supprimer</a>
+    </div>
+</div>

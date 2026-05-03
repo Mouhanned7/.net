@@ -1,0 +1,81 @@
+@model QuestLog.Models.Quete
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h4>Quete</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-3">
+                <label asp-for="Titre" class="control-label"></label>
+                <input asp-for="Titre" class="form-control" />
+                <span asp-validation-for="Titre" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Description" class="control-label"></label>
+                <input asp-for="Description" class="form-control" />
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Difficulty" class="control-label"></label>
+                <select asp-for="Difficulty" class="form-select">
+                    @for (var i = 1; i <= 10; i++)
+                    {
+                        <option value="@i">@i</option>
+                    }
+                </select>
+                <span asp-validation-for="Difficulty" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Categorie</label>
+                <select asp-for="EstMathematique" class="form-select" id="categorySelect">
+                    <option value="false">Culture</option>
+                    <option value="true">Mathematique</option>
+                </select>
+            </div>
+            <div class="culture-fields">
+                <div class="mb-2">
+                    <label class="form-label">Reponses de culture</label>
+                    <input asp-for="ReponseA" class="form-control mb-2" placeholder="Reponse A" />
+                    <span asp-validation-for="ReponseA" class="text-danger"></span>
+                    <input asp-for="ReponseB" class="form-control mb-2" placeholder="Reponse B" />
+                    <span asp-validation-for="ReponseB" class="text-danger"></span>
+                    <input asp-for="ReponseC" class="form-control mb-2" placeholder="Reponse C" />
+                    <span asp-validation-for="ReponseC" class="text-danger"></span>
+                    <input asp-for="ReponseD" class="form-control mb-2" placeholder="Reponse D" />
+                    <span asp-validation-for="ReponseD" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="BonneReponse" class="form-label">Bonne reponse</label>
+                    <select asp-for="BonneReponse" class="form-select">
+                        <option value="">Choisir</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                    </select>
+                    <span asp-validation-for="BonneReponse" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="mb-3 d-flex gap-2">
+                <input type="submit" value="Enregistrer" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-outline-secondary">Retour</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const categorySelect = document.getElementById('categorySelect');
+    const cultureFields = document.querySelectorAll('.culture-fields');
+    function syncQuestFields() {
+        cultureFields.forEach(field => field.classList.toggle('d-none', categorySelect.value === 'true'));
+    }
+    categorySelect.addEventListener('change', syncQuestFields);
+    syncQuestFields();
+</script>

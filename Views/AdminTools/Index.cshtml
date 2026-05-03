@@ -1,0 +1,180 @@
+@model QuestLog.Models.ViewModels.AdminToolsViewModel
+@{
+    ViewData["Title"] = "Outils Admin";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Outils Admin</h1>
+        <p class="text-muted mb-0">Exports PDF, generation IA et envoi des rapports d'avancement.</p>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.Message))
+{
+    <div class="alert alert-success">@Model.Message</div>
+}
+@if (!string.IsNullOrWhiteSpace(Model.Error))
+{
+    <div class="alert alert-danger">@Model.Error</div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <span class="eyebrow">PDF</span>
+                <h2 class="h5">Rapports</h2>
+                <p class="text-muted">Telecharger les rapports principaux.</p>
+                <div class="d-grid gap-2">
+                    <a class="btn btn-primary" href="/api/reports/dashboard.pdf" target="_blank">Rapport global</a>
+                    <a class="btn btn-outline-primary" href="/api/reports/classement.pdf" target="_blank">Classement Top 5</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <form asp-action="GenerateQuest" method="post">
+                <div class="card-body">
+                    <span class="eyebrow">IA</span>
+                    <h2 class="h5">Generer une quete</h2>
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="mb-3 ai-theme-field">
+                        <label for="Theme" class="form-label">Theme</label>
+                        <input id="Theme" name="Theme" value="@Model.GenerateQuest.Theme" class="form-control" />
+                        <span class="text-danger" data-valmsg-for="Theme"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label for="Difficulty" class="form-label">Difficulte</label>
+                        <select id="Difficulty" name="Difficulty" class="form-select">
+                            @for (var i = 1; i <= 10; i++)
+                            {
+                                <option value="@i" selected="@(Model.GenerateQuest.Difficulty == i)">@i</option>
+                            }
+                        </select>
+                        <span class="text-danger" data-valmsg-for="Difficulty"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label for="EstMathematique" class="form-label">Categorie</label>
+                        <select id="EstMathematique" name="EstMathematique" class="form-select">
+                            <option value="false" selected="@(!Model.GenerateQuest.EstMathematique)">Culture</option>
+                            <option value="true" selected="@(Model.GenerateQuest.EstMathematique)">Mathematique</option>
+                        </select>
+                    </div>
+                    <div class="form-text">En culture, l'IA genere la question, les 4 reponses et la bonne reponse.</div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-primary w-100" type="submit">Generer et ajouter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <form asp-action="SendProgressMail" method="post">
+                <div class="card-body">
+                    <span class="eyebrow">Email</span>
+                    <h2 class="h5">Envoyer avancement</h2>
+                    <div class="mb-3">
+                        <label for="JoueurId" class="form-label">Joueur</label>
+                        <select id="JoueurId" name="JoueurId" class="form-select" asp-items="Model.Joueurs">
+                            <option value="">Choisir un joueur</option>
+                        </select>
+                        <span class="text-danger" data-valmsg-for="JoueurId"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label for="To" class="form-label">Destinataire</label>
+                        <input id="To" name="To" value="@Model.Mail.To" class="form-control" placeholder="email@gmail.com" />
+                        <span class="text-danger" data-valmsg-for="To"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label for="Subject" class="form-label">Sujet</label>
+                        <input id="Subject" name="Subject" value="@Model.Mail.Subject" class="form-control" />
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-primary w-100" type="submit">Envoyer le mail</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <span class="eyebrow">Sessions</span>
+                <h2 class="h5">Activite joueurs</h2>
+                <p class="text-muted mb-2">Sessions terminees enregistrees : <strong>@Model.NombreSessions</strong></p>
+                <p class="text-muted mb-0">Quetes mises en favori : <strong>@Model.NombreFavoris</strong></p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card h-100">
+            <div class="card-body">
+                <span class="eyebrow">Moderation</span>
+                <h2 class="h5">Signalements recents</h2>
+                @if (Model.Signalements.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Quete</th>
+                                    <th>Joueur</th>
+                                    <th>Motif</th>
+                                    <th>Statut</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var signalement in Model.Signalements)
+                                {
+                                    <tr>
+                                        <td>@signalement.Quete?.Titre</td>
+                                        <td>@signalement.Joueur?.Pseudo</td>
+                                        <td>
+                                            <div>@signalement.Motif</div>
+                                            @if (!string.IsNullOrWhiteSpace(signalement.Description))
+                                            {
+                                                <small class="text-muted">@signalement.Description</small>
+                                            }
+                                        </td>
+                                        <td>@(signalement.EstTraite ? "Traite" : "En attente")</td>
+                                        <td>
+                                            @if (!signalement.EstTraite)
+                                            {
+                                                <form asp-action="TraiterSignalement" asp-route-id="@signalement.Id" method="post">
+                                                    <button class="btn btn-sm btn-outline-primary" type="submit">Traiter</button>
+                                                </form>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">Aucun signalement.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const aiCategory = document.getElementById('EstMathematique');
+    const aiThemeFields = document.querySelectorAll('.ai-theme-field');
+    function syncAiFields() {
+        aiThemeFields.forEach(field => field.classList.toggle('d-none', aiCategory.value === 'true'));
+    }
+    aiCategory.addEventListener('change', syncAiFields);
+    syncAiFields();
+</script>

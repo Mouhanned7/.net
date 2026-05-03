@@ -1,0 +1,111 @@
+@model QuestLog.Models.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex flex-column gap-4">
+    <section class="py-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-3 align-items-md-end">
+            <div>
+                <h1 class="display-6 mb-2">QuestLog Dashboard</h1>
+                <p class="text-muted mb-0">Suivez les joueurs, quetes et badges dans une progression simple.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a class="btn btn-primary" asp-controller="Joueurs" asp-action="Create">Nouveau joueur</a>
+                <a class="btn btn-outline-primary" asp-controller="Quetes" asp-action="Create">Nouvelle quete</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="row g-3">
+        <div class="col-6 col-lg-3">
+            <a class="text-decoration-none" asp-controller="Joueurs" asp-action="Index">
+                <div class="border rounded p-3 h-100">
+                    <div class="text-muted small">Joueurs</div>
+                    <div class="fs-2 fw-semibold text-dark">@Model.NombreJoueurs</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-6 col-lg-3">
+            <a class="text-decoration-none" asp-controller="Quetes" asp-action="Index">
+                <div class="border rounded p-3 h-100">
+                    <div class="text-muted small">Quetes</div>
+                    <div class="fs-2 fw-semibold text-dark">@Model.NombreQuetes</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-6 col-lg-3">
+            <a class="text-decoration-none" asp-controller="Badges" asp-action="Index">
+                <div class="border rounded p-3 h-100">
+                    <div class="text-muted small">Badges</div>
+                    <div class="fs-2 fw-semibold text-dark">@Model.NombreBadges</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="row g-4">
+        <div class="col-lg-6">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="h5 mb-0">Top joueurs</h2>
+                <a asp-controller="Joueurs" asp-action="Index">Voir tout</a>
+            </div>
+
+            @if (Model.TopJoueurs.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Pseudo</th>
+                                <th>Classe</th>
+                                <th>Niveau</th>
+                                <th>XP</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var joueur in Model.TopJoueurs)
+                            {
+                                <tr>
+                                    <td>@joueur.Pseudo</td>
+                                    <td>@joueur.Classe</td>
+                                    <td>@joueur.Niveau</td>
+                                    <td>@joueur.XPTotal</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="border rounded p-4 text-muted">Aucun joueur pour le moment.</div>
+            }
+        </div>
+
+        <div class="col-lg-6">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="h5 mb-0">Quetes recentes</h2>
+                <a asp-controller="Quetes" asp-action="Index">Voir tout</a>
+            </div>
+
+            @if (Model.QuetesRecentes.Any())
+            {
+                <div class="list-group">
+                    @foreach (var quete in Model.QuetesRecentes)
+                    {
+                        <div class="list-group-item">
+                            <div class="fw-semibold">@quete.Titre</div>
+                            <div class="text-muted small">@(quete.EstMathematique ? "Question mathematique" : "Question culturelle")</div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="border rounded p-4 text-muted">Aucune quete pour le moment.</div>
+            }
+        </div>
+    </section>
+</div>

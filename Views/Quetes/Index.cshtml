@@ -1,0 +1,76 @@
+@model IEnumerable<QuestLog.Models.Quete>
+
+@{
+    ViewData["Title"] = "Quetes";
+    bool? mathematique = ViewBag.Mathematique as bool?;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Quetes</h1>
+    @if (User.IsInRole("Admin"))
+    {
+        <a class="btn btn-primary" asp-action="Create">Nouvelle quete</a>
+    }
+</div>
+
+@if (TempData["Success"] is string successMessage)
+{
+    <div class="alert alert-success" role="alert">@successMessage</div>
+}
+
+<form method="get" class="row g-2 align-items-end mb-3">
+    <div class="col-md-4">
+        <label class="form-label">Categorie</label>
+        <select name="mathematique" class="form-select">
+            <option value="">Tous</option>
+            <option value="false" selected="@(mathematique == false)">Culture</option>
+            <option value="true" selected="@(mathematique == true)">Mathematique</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Difficulte</label>
+        <select name="difficulte" class="form-select">
+            <option value="">Toutes</option>
+            @for (var i = 1; i <= 10; i++)
+            {
+                <option value="@i" selected="@(ViewBag.Difficulte == i)">@i</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button class="btn btn-outline-primary w-100" type="submit">Filtrer</button>
+    </div>
+</form>
+
+<div class="row g-3">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between gap-2">
+                        <h2 class="h5">@item.Titre</h2>
+                        <span class="badge text-bg-secondary">@(item.EstMathematique ? "Mathematique" : "Culture")</span>
+                    </div>
+                    <p class="text-muted small">@item.Description</p>
+                    <div class="d-flex gap-2 mb-3">
+                        <span class="badge text-bg-light">Difficulte @item.Difficulty</span>
+                        <span class="badge text-bg-info">@(item.EstMathematique ? "Calcul" : "Question de culture")</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        @if (User.IsInRole("Joueur"))
+                        {
+                            <a class="btn btn-sm btn-primary" asp-action="Accomplir" asp-route-id="@item.Id">Accomplir</a>
+                        }
+                        <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@item.Id">Details</a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@item.Id">Modifier</a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,60 @@
+@model QuestLog.Models.ViewModels.AccomplirQueteViewModel
+
+@{
+    ViewData["Title"] = "Accomplir une quete";
+}
+
+<h1 class="h3 mb-3">Accomplir : @Model.Titre</h1>
+
+<form asp-action="Accomplir" class="card">
+    <div class="card-body row g-3">
+        <input asp-for="QueteId" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <input asp-for="JoueurId" type="hidden" />
+
+        <div class="col-12">
+            <div class="alert alert-secondary mb-0">
+                Joueur connecte : <strong>@Model.JoueurPseudo</strong>
+            </div>
+        </div>
+
+        @if (Model.EstMathematique)
+        {
+            <div class="col-12">
+                <div class="alert alert-info mb-0">
+                    Nombres : <strong>@Model.Nombres</strong> |
+                    Operateurs : <strong>@Model.Operateurs</strong> |
+                    Resultat cible : <strong>@Model.SolutionCible</strong>
+                </div>
+            </div>
+            <div class="col-12">
+                <label asp-for="Expression" class="form-label">Expression</label>
+                <input asp-for="Expression" class="form-control" placeholder="Exemple : 2 + 5 * 7" />
+                <span asp-validation-for="Expression" class="text-danger"></span>
+            </div>
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="alert alert-info mb-0">
+                    @Model.Description
+                </div>
+            </div>
+            <div class="col-12">
+                <label asp-for="ReponseCulture" class="form-label">Reponse</label>
+                <div class="list-group">
+                    <label class="list-group-item"><input asp-for="ReponseCulture" class="form-check-input me-2" type="radio" value="A" /> A. @Model.ReponseA</label>
+                    <label class="list-group-item"><input asp-for="ReponseCulture" class="form-check-input me-2" type="radio" value="B" /> B. @Model.ReponseB</label>
+                    <label class="list-group-item"><input asp-for="ReponseCulture" class="form-check-input me-2" type="radio" value="C" /> C. @Model.ReponseC</label>
+                    <label class="list-group-item"><input asp-for="ReponseCulture" class="form-check-input me-2" type="radio" value="D" /> D. @Model.ReponseD</label>
+                </div>
+                <span asp-validation-for="ReponseCulture" class="text-danger"></span>
+            </div>
+        }
+    </div>
+    <div class="card-footer d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Valider</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Retour</a>
+    </div>
+</form>

@@ -1,0 +1,1115 @@
+Utilisation des paramètres de lancement à partir de C:\Users\mouha\Downloads\QuestLog-developahlem\QuestLog-developahlem\Properties\launchSettings.json...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (12ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (43ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      
+      IF EXISTS
+          (SELECT *
+           FROM [sys].[objects] o
+           WHERE [o].[type] = 'U'
+           AND [o].[is_ms_shipped] = 0
+           AND NOT EXISTS (SELECT *
+               FROM [sys].[extended_properties] AS [ep]
+               WHERE [ep].[major_id] = [o].[object_id]
+                   AND [ep].[minor_id] = 0
+                   AND [ep].[class] = 1
+                   AND [ep].[name] = N'microsoft_database_tools_support'
+          )
+      )
+      SELECT 1 ELSE SELECT 0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Utilisateurs] AS [u]) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Joueurs] AS [j]) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5158
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\mouha\Downloads\QuestLog-developahlem\QuestLog-developahlem
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[Pseudo]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[Pseudo]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[Pseudo]
+info: System.Net.Http.HttpClient.AiQuestService.LogicalHandler[100]
+      Start processing HTTP request POST https://router.huggingface.co/v1/chat/completions
+info: System.Net.Http.HttpClient.AiQuestService.ClientHandler[100]
+      Sending HTTP request POST https://router.huggingface.co/v1/chat/completions
+info: System.Net.Http.HttpClient.AiQuestService.ClientHandler[101]
+      Received HTTP response headers after 765.4456ms - 200
+info: System.Net.Http.HttpClient.AiQuestService.LogicalHandler[101]
+      End processing HTTP request after 774.1293ms - 200
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (14ms) [Parameters=[@p0='?' (Size = 500), @p1='?' (DbType = Int32), @p2='?' (DbType = Boolean), @p3='?' (Size = 100), @p4='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Quetes] ([Description], [Difficulty], [EstMathematique], [Titre], [Type])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      ORDER BY [q].[Titre]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (15ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [q0].[Id], [q0].[Description], [q0].[Difficulty], [q0].[EstMathematique], [q0].[Titre], [q0].[Type], [q0].[Nombres], [q0].[Operateurs], [q0].[ResultatCible], [q0].[SolutionAttendue], [s].[Id], [s].[Quantite], [s].[QueteId], [s].[RecompenseId], [s].[Id0], [s].[Icone], [s].[Nom], [s].[Type], [s].[Valeur]
+      FROM (
+          SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+          FROM [Quetes] AS [q]
+          WHERE [q].[Id] = @__id_0
+      ) AS [q0]
+      LEFT JOIN (
+          SELECT [l].[Id], [l].[Quantite], [l].[QueteId], [l].[RecompenseId], [r].[Id] AS [Id0], [r].[Icone], [r].[Nom], [r].[Type], [r].[Valeur]
+          FROM [LigneRecompenses] AS [l]
+          INNER JOIN [Recompenses] AS [r] ON [l].[RecompenseId] = [r].[Id]
+      ) AS [s] ON [q0].[Id] = [s].[QueteId]
+      ORDER BY [q0].[Id], [s].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__model_Email_0='?' (Size = 120)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [u].[Id], [u].[Email], [u].[NomAffiche], [u].[PasswordHash], [u].[Role]
+      FROM [Utilisateurs] AS [u]
+      WHERE [u].[Email] = @__model_Email_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Joueurs] AS [j]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Quetes] AS [q]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Recompenses] AS [r]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Badges] AS [b]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(@__p_0) [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[XPTotal] DESC, [j].[Niveau] DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (13ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [a0].[Id], [a0].[DateAccomplissement], [a0].[JoueurId], [a0].[QueteId], [a0].[XPGagne], [a0].[Zone], [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal], [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM (
+          SELECT TOP(@__p_0) [a].[Id], [a].[DateAccomplissement], [a].[JoueurId], [a].[QueteId], [a].[XPGagne], [a].[Zone]
+          FROM [Accomplissements] AS [a]
+          ORDER BY [a].[DateAccomplissement] DESC
+      ) AS [a0]
+      INNER JOIN [Joueurs] AS [j] ON [a0].[JoueurId] = [j].[Id]
+      INNER JOIN [Quetes] AS [q] ON [a0].[QueteId] = [q].[Id]
+      ORDER BY [a0].[DateAccomplissement] DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[Pseudo]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      WHERE [q].[Id] = @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[Pseudo]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[@__model_QueteId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [q0].[Id], [q0].[Description], [q0].[Difficulty], [q0].[EstMathematique], [q0].[Titre], [q0].[Type], [q0].[Nombres], [q0].[Operateurs], [q0].[ResultatCible], [q0].[SolutionAttendue], [s].[Id], [s].[Quantite], [s].[QueteId], [s].[RecompenseId], [s].[Id0], [s].[Icone], [s].[Nom], [s].[Type], [s].[Valeur]
+      FROM (
+          SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+          FROM [Quetes] AS [q]
+          WHERE [q].[Id] = @__model_QueteId_0
+      ) AS [q0]
+      LEFT JOIN (
+          SELECT [l].[Id], [l].[Quantite], [l].[QueteId], [l].[RecompenseId], [r].[Id] AS [Id0], [r].[Icone], [r].[Nom], [r].[Type], [r].[Valeur]
+          FROM [LigneRecompenses] AS [l]
+          INNER JOIN [Recompenses] AS [r] ON [l].[RecompenseId] = [r].[Id]
+      ) AS [s] ON [q0].[Id] = [s].[QueteId]
+      ORDER BY [q0].[Id], [s].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      WHERE [j].[Id] = @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (DbType = Int32), @p2='?' (DbType = Int32), @p3='?' (DbType = Int32), @p4='?' (Size = 100), @p6='?' (DbType = Int32), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      INSERT INTO [Accomplissements] ([DateAccomplissement], [JoueurId], [QueteId], [XPGagne], [Zone])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4);
+      UPDATE [Joueurs] SET [XPTotal] = @p5
+      OUTPUT 1
+      WHERE [Id] = @p6;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Badges] AS [b]
+              WHERE [b].[Nom] = N'Regulier') THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Badges] AS [b]
+              WHERE [b].[Nom] = N'Mathematicien') THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@__joueurId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[BadgeId]
+      FROM [JoueurBadges] AS [j]
+      WHERE [j].[JoueurId] = @__joueurId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[@__joueurId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Accomplissements] AS [a]
+      INNER JOIN [Quetes] AS [q] ON [a].[QueteId] = [q].[Id]
+      WHERE [a].[JoueurId] = @__joueurId_0 AND [q].[Type] = 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[@__joueurId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Accomplissements] AS [a]
+      INNER JOIN [Quetes] AS [q] ON [a].[QueteId] = [q].[Id]
+      WHERE [a].[JoueurId] = @__joueurId_0 AND [q].[EstMathematique] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [q0].[Id], [q0].[Description], [q0].[Difficulty], [q0].[EstMathematique], [q0].[Titre], [q0].[Type], [q0].[Nombres], [q0].[Operateurs], [q0].[ResultatCible], [q0].[SolutionAttendue], [s].[Id], [s].[Quantite], [s].[QueteId], [s].[RecompenseId], [s].[Id0], [s].[Icone], [s].[Nom], [s].[Type], [s].[Valeur]
+      FROM (
+          SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+          FROM [Quetes] AS [q]
+          WHERE [q].[Id] = @__id_0
+      ) AS [q0]
+      LEFT JOIN (
+          SELECT [l].[Id], [l].[Quantite], [l].[QueteId], [l].[RecompenseId], [r].[Id] AS [Id0], [r].[Icone], [r].[Nom], [r].[Type], [r].[Valeur]
+          FROM [LigneRecompenses] AS [l]
+          INNER JOIN [Recompenses] AS [r] ON [l].[RecompenseId] = [r].[Id]
+      ) AS [s] ON [q0].[Id] = [s].[QueteId]
+      ORDER BY [q0].[Id], [s].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Joueurs] AS [j]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Quetes] AS [q]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Recompenses] AS [r]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Badges] AS [b]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(@__p_0) [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[XPTotal] DESC, [j].[Niveau] DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [a0].[Id], [a0].[DateAccomplissement], [a0].[JoueurId], [a0].[QueteId], [a0].[XPGagne], [a0].[Zone], [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal], [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM (
+          SELECT TOP(@__p_0) [a].[Id], [a].[DateAccomplissement], [a].[JoueurId], [a].[QueteId], [a].[XPGagne], [a].[Zone]
+          FROM [Accomplissements] AS [a]
+          ORDER BY [a].[DateAccomplissement] DESC
+      ) AS [a0]
+      INNER JOIN [Joueurs] AS [j] ON [a0].[JoueurId] = [j].[Id]
+      INNER JOIN [Quetes] AS [q] ON [a0].[QueteId] = [q].[Id]
+      ORDER BY [a0].[DateAccomplissement] DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[Pseudo]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[Pseudo]
+info: System.Net.Http.HttpClient.AiQuestService.LogicalHandler[100]
+      Start processing HTTP request POST https://router.huggingface.co/v1/chat/completions
+info: System.Net.Http.HttpClient.AiQuestService.ClientHandler[100]
+      Sending HTTP request POST https://router.huggingface.co/v1/chat/completions
+info: System.Net.Http.HttpClient.AiQuestService.ClientHandler[101]
+      Received HTTP response headers after 415.5935ms - 200
+info: System.Net.Http.HttpClient.AiQuestService.LogicalHandler[101]
+      End processing HTTP request after 415.7369ms - 200
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (Size = 500), @p1='?' (DbType = Int32), @p2='?' (DbType = Boolean), @p3='?' (Size = 100), @p4='?' (Size = 20), @p5='?' (DbType = Int32), @p6='?' (Size = 200), @p7='?' (Size = 100), @p8='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Quetes] ([Description], [Difficulty], [EstMathematique], [Nombres], [Operateurs], [ResultatCible], [SolutionAttendue], [Titre], [Type])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      ORDER BY [q].[Titre]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [q0].[Id], [q0].[Description], [q0].[Difficulty], [q0].[EstMathematique], [q0].[Titre], [q0].[Type], [q0].[Nombres], [q0].[Operateurs], [q0].[ResultatCible], [q0].[SolutionAttendue], [s].[Id], [s].[Quantite], [s].[QueteId], [s].[RecompenseId], [s].[Id0], [s].[Icone], [s].[Nom], [s].[Type], [s].[Valeur]
+      FROM (
+          SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+          FROM [Quetes] AS [q]
+          WHERE [q].[Id] = @__id_0
+      ) AS [q0]
+      LEFT JOIN (
+          SELECT [l].[Id], [l].[Quantite], [l].[QueteId], [l].[RecompenseId], [r].[Id] AS [Id0], [r].[Icone], [r].[Nom], [r].[Type], [r].[Valeur]
+          FROM [LigneRecompenses] AS [l]
+          INNER JOIN [Recompenses] AS [r] ON [l].[RecompenseId] = [r].[Id]
+      ) AS [s] ON [q0].[Id] = [s].[QueteId]
+      ORDER BY [q0].[Id], [s].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      WHERE [q].[Id] = @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[Pseudo]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      ORDER BY [q].[Titre]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      WHERE [q].[Id] = @__id_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      WHERE [q].[Id] = @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (27ms) [Parameters=[@p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      DELETE FROM [Quetes]
+      OUTPUT 1
+      WHERE [Id] = @p0;
+fail: Microsoft.EntityFrameworkCore.Update[10000]
+      An exception occurred in the database while saving changes for context type 'QuestLog.Data.QuestLogContext'.
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> Microsoft.Data.SqlClient.SqlException (0x80131904): The DELETE statement conflicted with the REFERENCE constraint "FK_Accomplissements_Quetes_QueteId". The conflict occurred in database "app_net", table "dbo.Accomplissements", column 'QueteId'.
+         at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+         at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+         at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+         at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+      --- End of stack trace from previous location ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetWithRowsAffectedOnlyAsync(Int32 commandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+      ClientConnectionId:c066bf79-1bfe-4554-8683-44732ee1d3af
+      Error Number:547,State:0,Class:16
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> Microsoft.Data.SqlClient.SqlException (0x80131904): The DELETE statement conflicted with the REFERENCE constraint "FK_Accomplissements_Quetes_QueteId". The conflict occurred in database "app_net", table "dbo.Accomplissements", column 'QueteId'.
+         at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+         at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+         at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+         at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+      --- End of stack trace from previous location ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetWithRowsAffectedOnlyAsync(Int32 commandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+      ClientConnectionId:c066bf79-1bfe-4554-8683-44732ee1d3af
+      Error Number:547,State:0,Class:16
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+fail: Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware[1]
+      An unhandled exception has occurred while executing the request.
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> Microsoft.Data.SqlClient.SqlException (0x80131904): The DELETE statement conflicted with the REFERENCE constraint "FK_Accomplissements_Quetes_QueteId". The conflict occurred in database "app_net", table "dbo.Accomplissements", column 'QueteId'.
+         at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+         at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+         at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+         at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+      --- End of stack trace from previous location ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetWithRowsAffectedOnlyAsync(Int32 commandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+      ClientConnectionId:c066bf79-1bfe-4554-8683-44732ee1d3af
+      Error Number:547,State:0,Class:16
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at QuestLog.Controllers.QuetesController.DeleteConfirmed(Int32 id) in C:\Users\mouha\Downloads\QuestLog-developahlem\QuestLog-developahlem\Controllers\QuetesController.cs:line 261
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+         at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+         at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+         at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      WHERE [q].[Id] = @__id_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      WHERE [q].[Id] = @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p4='?' (DbType = Int32), @p0='?' (Size = 500), @p1='?' (DbType = Int32), @p2='?' (Size = 100), @p3='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      UPDATE [Quetes] SET [Description] = @p0, [Difficulty] = @p1, [Titre] = @p2, [Type] = @p3
+      OUTPUT 1
+      WHERE [Id] = @p4;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      ORDER BY [q].[Titre]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      WHERE [q].[Id] = @__id_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      WHERE [q].[Id] = @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      DELETE FROM [Quetes]
+      OUTPUT 1
+      WHERE [Id] = @p0;
+fail: Microsoft.EntityFrameworkCore.Update[10000]
+      An exception occurred in the database while saving changes for context type 'QuestLog.Data.QuestLogContext'.
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> Microsoft.Data.SqlClient.SqlException (0x80131904): The DELETE statement conflicted with the REFERENCE constraint "FK_Accomplissements_Quetes_QueteId". The conflict occurred in database "app_net", table "dbo.Accomplissements", column 'QueteId'.
+         at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+         at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+         at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+         at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+      --- End of stack trace from previous location ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetWithRowsAffectedOnlyAsync(Int32 commandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+      ClientConnectionId:c066bf79-1bfe-4554-8683-44732ee1d3af
+      Error Number:547,State:0,Class:16
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> Microsoft.Data.SqlClient.SqlException (0x80131904): The DELETE statement conflicted with the REFERENCE constraint "FK_Accomplissements_Quetes_QueteId". The conflict occurred in database "app_net", table "dbo.Accomplissements", column 'QueteId'.
+         at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+         at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+         at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+         at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+      --- End of stack trace from previous location ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetWithRowsAffectedOnlyAsync(Int32 commandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+      ClientConnectionId:c066bf79-1bfe-4554-8683-44732ee1d3af
+      Error Number:547,State:0,Class:16
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+fail: Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware[1]
+      An unhandled exception has occurred while executing the request.
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> Microsoft.Data.SqlClient.SqlException (0x80131904): The DELETE statement conflicted with the REFERENCE constraint "FK_Accomplissements_Quetes_QueteId". The conflict occurred in database "app_net", table "dbo.Accomplissements", column 'QueteId'.
+         at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+         at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+         at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+         at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+      --- End of stack trace from previous location ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetWithRowsAffectedOnlyAsync(Int32 commandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+      ClientConnectionId:c066bf79-1bfe-4554-8683-44732ee1d3af
+      Error Number:547,State:0,Class:16
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at QuestLog.Controllers.QuetesController.DeleteConfirmed(Int32 id) in C:\Users\mouha\Downloads\QuestLog-developahlem\QuestLog-developahlem\Controllers\QuetesController.cs:line 261
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+         at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+         at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+         at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      WHERE [q].[Id] = @__id_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      ORDER BY [q].[Titre]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [j0].[Id], [j0].[Classe], [j0].[Niveau], [j0].[Pseudo], [j0].[XPTotal], [a].[Id], [a].[DateAccomplissement], [a].[JoueurId], [a].[QueteId], [a].[XPGagne], [a].[Zone]
+      FROM (
+          SELECT TOP(@__p_0) [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+          FROM [Joueurs] AS [j]
+          ORDER BY [j].[XPTotal] DESC, [j].[Niveau] DESC
+      ) AS [j0]
+      LEFT JOIN [Accomplissements] AS [a] ON [j0].[Id] = [a].[JoueurId]
+      ORDER BY [j0].[XPTotal] DESC, [j0].[Niveau] DESC, [j0].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[XPTotal] DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [r].[Id], [r].[Icone], [r].[Nom], [r].[Type], [r].[Valeur]
+      FROM [Recompenses] AS [r]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [r].[Id], [r].[Icone], [r].[Nom], [r].[Type], [r].[Valeur]
+      FROM [Recompenses] AS [r]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [b].[Id], [b].[ConditionDeclencheur], [b].[Icone], [b].[Nom]
+      FROM [Badges] AS [b]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [a].[Id], [a].[DateAccomplissement], [a].[JoueurId], [a].[QueteId], [a].[XPGagne], [a].[Zone], [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal], [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Accomplissements] AS [a]
+      INNER JOIN [Joueurs] AS [j] ON [a].[JoueurId] = [j].[Id]
+      INNER JOIN [Quetes] AS [q] ON [a].[QueteId] = [q].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[Pseudo]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[Pseudo]
+info: System.Net.Http.HttpClient.AiQuestService.LogicalHandler[100]
+      Start processing HTTP request POST https://router.huggingface.co/v1/chat/completions
+info: System.Net.Http.HttpClient.AiQuestService.ClientHandler[100]
+      Sending HTTP request POST https://router.huggingface.co/v1/chat/completions
+info: System.Net.Http.HttpClient.AiQuestService.ClientHandler[101]
+      Received HTTP response headers after 909.3192ms - 200
+info: System.Net.Http.HttpClient.AiQuestService.LogicalHandler[101]
+      End processing HTTP request after 909.4265ms - 200
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p0='?' (Size = 500), @p1='?' (DbType = Int32), @p2='?' (DbType = Boolean), @p3='?' (Size = 100), @p4='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Quetes] ([Description], [Difficulty], [EstMathematique], [Titre], [Type])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      ORDER BY [q].[Titre]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [q0].[Id], [q0].[Description], [q0].[Difficulty], [q0].[EstMathematique], [q0].[Titre], [q0].[Type], [q0].[Nombres], [q0].[Operateurs], [q0].[ResultatCible], [q0].[SolutionAttendue], [s].[Id], [s].[Quantite], [s].[QueteId], [s].[RecompenseId], [s].[Id0], [s].[Icone], [s].[Nom], [s].[Type], [s].[Valeur]
+      FROM (
+          SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+          FROM [Quetes] AS [q]
+          WHERE [q].[Id] = @__id_0
+      ) AS [q0]
+      LEFT JOIN (
+          SELECT [l].[Id], [l].[Quantite], [l].[QueteId], [l].[RecompenseId], [r].[Id] AS [Id0], [r].[Icone], [r].[Nom], [r].[Type], [r].[Valeur]
+          FROM [LigneRecompenses] AS [l]
+          INNER JOIN [Recompenses] AS [r] ON [l].[RecompenseId] = [r].[Id]
+      ) AS [s] ON [q0].[Id] = [s].[QueteId]
+      ORDER BY [q0].[Id], [s].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      WHERE [q].[Id] = @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[Pseudo]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__model_QueteId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [q0].[Id], [q0].[Description], [q0].[Difficulty], [q0].[EstMathematique], [q0].[Titre], [q0].[Type], [q0].[Nombres], [q0].[Operateurs], [q0].[ResultatCible], [q0].[SolutionAttendue], [s].[Id], [s].[Quantite], [s].[QueteId], [s].[RecompenseId], [s].[Id0], [s].[Icone], [s].[Nom], [s].[Type], [s].[Valeur]
+      FROM (
+          SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+          FROM [Quetes] AS [q]
+          WHERE [q].[Id] = @__model_QueteId_0
+      ) AS [q0]
+      LEFT JOIN (
+          SELECT [l].[Id], [l].[Quantite], [l].[QueteId], [l].[RecompenseId], [r].[Id] AS [Id0], [r].[Icone], [r].[Nom], [r].[Type], [r].[Valeur]
+          FROM [LigneRecompenses] AS [l]
+          INNER JOIN [Recompenses] AS [r] ON [l].[RecompenseId] = [r].[Id]
+      ) AS [s] ON [q0].[Id] = [s].[QueteId]
+      ORDER BY [q0].[Id], [s].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      WHERE [j].[Id] = @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (DbType = Int32), @p2='?' (DbType = Int32), @p3='?' (DbType = Int32), @p4='?' (Size = 100), @p6='?' (DbType = Int32), @p5='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      INSERT INTO [Accomplissements] ([DateAccomplissement], [JoueurId], [QueteId], [XPGagne], [Zone])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4);
+      UPDATE [Joueurs] SET [XPTotal] = @p5
+      OUTPUT 1
+      WHERE [Id] = @p6;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Badges] AS [b]
+              WHERE [b].[Nom] = N'Regulier') THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Badges] AS [b]
+              WHERE [b].[Nom] = N'Mathematicien') THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__joueurId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[BadgeId]
+      FROM [JoueurBadges] AS [j]
+      WHERE [j].[JoueurId] = @__joueurId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__joueurId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Accomplissements] AS [a]
+      INNER JOIN [Quetes] AS [q] ON [a].[QueteId] = [q].[Id]
+      WHERE [a].[JoueurId] = @__joueurId_0 AND [q].[Type] = 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__joueurId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Accomplissements] AS [a]
+      INNER JOIN [Quetes] AS [q] ON [a].[QueteId] = [q].[Id]
+      WHERE [a].[JoueurId] = @__joueurId_0 AND [q].[EstMathematique] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [q0].[Id], [q0].[Description], [q0].[Difficulty], [q0].[EstMathematique], [q0].[Titre], [q0].[Type], [q0].[Nombres], [q0].[Operateurs], [q0].[ResultatCible], [q0].[SolutionAttendue], [s].[Id], [s].[Quantite], [s].[QueteId], [s].[RecompenseId], [s].[Id0], [s].[Icone], [s].[Nom], [s].[Type], [s].[Valeur]
+      FROM (
+          SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+          FROM [Quetes] AS [q]
+          WHERE [q].[Id] = @__id_0
+      ) AS [q0]
+      LEFT JOIN (
+          SELECT [l].[Id], [l].[Quantite], [l].[QueteId], [l].[RecompenseId], [r].[Id] AS [Id0], [r].[Icone], [r].[Nom], [r].[Type], [r].[Valeur]
+          FROM [LigneRecompenses] AS [l]
+          INNER JOIN [Recompenses] AS [r] ON [l].[RecompenseId] = [r].[Id]
+      ) AS [s] ON [q0].[Id] = [s].[QueteId]
+      ORDER BY [q0].[Id], [s].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      WHERE [q].[Id] = @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[Pseudo]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (16ms) [Parameters=[@__model_QueteId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [q0].[Id], [q0].[Description], [q0].[Difficulty], [q0].[EstMathematique], [q0].[Titre], [q0].[Type], [q0].[Nombres], [q0].[Operateurs], [q0].[ResultatCible], [q0].[SolutionAttendue], [s].[Id], [s].[Quantite], [s].[QueteId], [s].[RecompenseId], [s].[Id0], [s].[Icone], [s].[Nom], [s].[Type], [s].[Valeur]
+      FROM (
+          SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+          FROM [Quetes] AS [q]
+          WHERE [q].[Id] = @__model_QueteId_0
+      ) AS [q0]
+      LEFT JOIN (
+          SELECT [l].[Id], [l].[Quantite], [l].[QueteId], [l].[RecompenseId], [r].[Id] AS [Id0], [r].[Icone], [r].[Nom], [r].[Type], [r].[Valeur]
+          FROM [LigneRecompenses] AS [l]
+          INNER JOIN [Recompenses] AS [r] ON [l].[RecompenseId] = [r].[Id]
+      ) AS [s] ON [q0].[Id] = [s].[QueteId]
+      ORDER BY [q0].[Id], [s].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      WHERE [j].[Id] = @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (DbType = Int32), @p2='?' (DbType = Int32), @p3='?' (DbType = Int32), @p4='?' (Size = 100), @p7='?' (DbType = Int32), @p5='?' (DbType = Int32), @p6='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      INSERT INTO [Accomplissements] ([DateAccomplissement], [JoueurId], [QueteId], [XPGagne], [Zone])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4);
+      UPDATE [Joueurs] SET [Niveau] = @p5, [XPTotal] = @p6
+      OUTPUT 1
+      WHERE [Id] = @p7;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Badges] AS [b]
+              WHERE [b].[Nom] = N'Regulier') THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Badges] AS [b]
+              WHERE [b].[Nom] = N'Mathematicien') THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__joueurId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[BadgeId]
+      FROM [JoueurBadges] AS [j]
+      WHERE [j].[JoueurId] = @__joueurId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@__joueurId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Accomplissements] AS [a]
+      INNER JOIN [Quetes] AS [q] ON [a].[QueteId] = [q].[Id]
+      WHERE [a].[JoueurId] = @__joueurId_0 AND [q].[Type] = 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@__joueurId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Accomplissements] AS [a]
+      INNER JOIN [Quetes] AS [q] ON [a].[QueteId] = [q].[Id]
+      WHERE [a].[JoueurId] = @__joueurId_0 AND [q].[EstMathematique] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [q0].[Id], [q0].[Description], [q0].[Difficulty], [q0].[EstMathematique], [q0].[Titre], [q0].[Type], [q0].[Nombres], [q0].[Operateurs], [q0].[ResultatCible], [q0].[SolutionAttendue], [s].[Id], [s].[Quantite], [s].[QueteId], [s].[RecompenseId], [s].[Id0], [s].[Icone], [s].[Nom], [s].[Type], [s].[Valeur]
+      FROM (
+          SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+          FROM [Quetes] AS [q]
+          WHERE [q].[Id] = @__id_0
+      ) AS [q0]
+      LEFT JOIN (
+          SELECT [l].[Id], [l].[Quantite], [l].[QueteId], [l].[RecompenseId], [r].[Id] AS [Id0], [r].[Icone], [r].[Nom], [r].[Type], [r].[Valeur]
+          FROM [LigneRecompenses] AS [l]
+          INNER JOIN [Recompenses] AS [r] ON [l].[RecompenseId] = [r].[Id]
+      ) AS [s] ON [q0].[Id] = [s].[QueteId]
+      ORDER BY [q0].[Id], [s].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      WHERE [q].[Id] = @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[Pseudo]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      ORDER BY [q].[Titre]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[Pseudo]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [a].[Id], [a].[DateAccomplissement], [a].[JoueurId], [a].[QueteId], [a].[XPGagne], [a].[Zone], [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal], [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Accomplissements] AS [a]
+      INNER JOIN [Joueurs] AS [j] ON [a].[JoueurId] = [j].[Id]
+      INNER JOIN [Quetes] AS [q] ON [a].[QueteId] = [q].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [b].[Id], [b].[ConditionDeclencheur], [b].[Icone], [b].[Nom]
+      FROM [Badges] AS [b]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [r].[Id], [r].[Icone], [r].[Nom], [r].[Type], [r].[Valeur]
+      FROM [Recompenses] AS [r]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [r].[Id], [r].[Icone], [r].[Nom], [r].[Type], [r].[Valeur]
+      FROM [Recompenses] AS [r]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[XPTotal] DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [j0].[Id], [j0].[Classe], [j0].[Niveau], [j0].[Pseudo], [j0].[XPTotal], [a].[Id], [a].[DateAccomplissement], [a].[JoueurId], [a].[QueteId], [a].[XPGagne], [a].[Zone]
+      FROM (
+          SELECT TOP(@__p_0) [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+          FROM [Joueurs] AS [j]
+          ORDER BY [j].[XPTotal] DESC, [j].[Niveau] DESC
+      ) AS [j0]
+      LEFT JOIN [Accomplissements] AS [a] ON [j0].[Id] = [a].[JoueurId]
+      ORDER BY [j0].[XPTotal] DESC, [j0].[Niveau] DESC, [j0].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      ORDER BY [q].[Titre]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [j0].[Id], [j0].[Classe], [j0].[Niveau], [j0].[Pseudo], [j0].[XPTotal], [a].[Id], [a].[DateAccomplissement], [a].[JoueurId], [a].[QueteId], [a].[XPGagne], [a].[Zone]
+      FROM (
+          SELECT TOP(@__p_0) [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+          FROM [Joueurs] AS [j]
+          ORDER BY [j].[XPTotal] DESC, [j].[Niveau] DESC
+      ) AS [j0]
+      LEFT JOIN [Accomplissements] AS [a] ON [j0].[Id] = [a].[JoueurId]
+      ORDER BY [j0].[XPTotal] DESC, [j0].[Niveau] DESC, [j0].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      ORDER BY [q].[Titre]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Joueurs] AS [j]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Quetes] AS [q]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Recompenses] AS [r]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Badges] AS [b]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(@__p_0) [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[XPTotal] DESC, [j].[Niveau] DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [a0].[Id], [a0].[DateAccomplissement], [a0].[JoueurId], [a0].[QueteId], [a0].[XPGagne], [a0].[Zone], [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal], [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM (
+          SELECT TOP(@__p_0) [a].[Id], [a].[DateAccomplissement], [a].[JoueurId], [a].[QueteId], [a].[XPGagne], [a].[Zone]
+          FROM [Accomplissements] AS [a]
+          ORDER BY [a].[DateAccomplissement] DESC
+      ) AS [a0]
+      INNER JOIN [Joueurs] AS [j] ON [a0].[JoueurId] = [j].[Id]
+      INNER JOIN [Quetes] AS [q] ON [a0].[QueteId] = [q].[Id]
+      ORDER BY [a0].[DateAccomplissement] DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      ORDER BY [q].[Titre]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      ORDER BY [q].[Titre]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      WHERE [q].[Id] = @__id_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      WHERE [q].[Id] = @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[@p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      DELETE FROM [Quetes]
+      OUTPUT 1
+      WHERE [Id] = @p0;
+fail: Microsoft.EntityFrameworkCore.Update[10000]
+      An exception occurred in the database while saving changes for context type 'QuestLog.Data.QuestLogContext'.
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> Microsoft.Data.SqlClient.SqlException (0x80131904): The DELETE statement conflicted with the REFERENCE constraint "FK_Accomplissements_Quetes_QueteId". The conflict occurred in database "app_net", table "dbo.Accomplissements", column 'QueteId'.
+         at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+         at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+         at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+         at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+      --- End of stack trace from previous location ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetWithRowsAffectedOnlyAsync(Int32 commandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+      ClientConnectionId:c1ca835f-551b-40d7-903d-a3c2391b041e
+      Error Number:547,State:0,Class:16
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> Microsoft.Data.SqlClient.SqlException (0x80131904): The DELETE statement conflicted with the REFERENCE constraint "FK_Accomplissements_Quetes_QueteId". The conflict occurred in database "app_net", table "dbo.Accomplissements", column 'QueteId'.
+         at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+         at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+         at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+         at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+      --- End of stack trace from previous location ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetWithRowsAffectedOnlyAsync(Int32 commandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+      ClientConnectionId:c1ca835f-551b-40d7-903d-a3c2391b041e
+      Error Number:547,State:0,Class:16
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+fail: Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware[1]
+      An unhandled exception has occurred while executing the request.
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> Microsoft.Data.SqlClient.SqlException (0x80131904): The DELETE statement conflicted with the REFERENCE constraint "FK_Accomplissements_Quetes_QueteId". The conflict occurred in database "app_net", table "dbo.Accomplissements", column 'QueteId'.
+         at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+         at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+         at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+         at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+      --- End of stack trace from previous location ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetWithRowsAffectedOnlyAsync(Int32 commandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+      ClientConnectionId:c1ca835f-551b-40d7-903d-a3c2391b041e
+      Error Number:547,State:0,Class:16
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at QuestLog.Controllers.QuetesController.DeleteConfirmed(Int32 id) in C:\Users\mouha\Downloads\QuestLog-developahlem\QuestLog-developahlem\Controllers\QuetesController.cs:line 261
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+         at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+         at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+         at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      WHERE [q].[Id] = @__id_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [q].[Id], [q].[Description], [q].[Difficulty], [q].[EstMathematique], [q].[Titre], [q].[Type], [q].[Nombres], [q].[Operateurs], [q].[ResultatCible], [q].[SolutionAttendue]
+      FROM [Quetes] AS [q]
+      ORDER BY [q].[Titre]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (13ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [j0].[Id], [j0].[Classe], [j0].[Niveau], [j0].[Pseudo], [j0].[XPTotal], [a].[Id], [a].[DateAccomplissement], [a].[JoueurId], [a].[QueteId], [a].[XPGagne], [a].[Zone]
+      FROM (
+          SELECT TOP(@__p_0) [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+          FROM [Joueurs] AS [j]
+          ORDER BY [j].[XPTotal] DESC, [j].[Niveau] DESC
+      ) AS [j0]
+      LEFT JOIN [Accomplissements] AS [a] ON [j0].[Id] = [a].[JoueurId]
+      ORDER BY [j0].[XPTotal] DESC, [j0].[Niveau] DESC, [j0].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [j0].[Id], [j0].[Classe], [j0].[Niveau], [j0].[Pseudo], [j0].[XPTotal], [a].[Id], [a].[DateAccomplissement], [a].[JoueurId], [a].[QueteId], [a].[XPGagne], [a].[Zone]
+      FROM (
+          SELECT TOP(@__p_0) [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+          FROM [Joueurs] AS [j]
+          ORDER BY [j].[XPTotal] DESC, [j].[Niveau] DESC
+      ) AS [j0]
+      LEFT JOIN [Accomplissements] AS [a] ON [j0].[Id] = [a].[JoueurId]
+      ORDER BY [j0].[XPTotal] DESC, [j0].[Niveau] DESC, [j0].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [j].[Id], [j].[Classe], [j].[Niveau], [j].[Pseudo], [j].[XPTotal]
+      FROM [Joueurs] AS [j]
+      ORDER BY [j].[XPTotal] DESC

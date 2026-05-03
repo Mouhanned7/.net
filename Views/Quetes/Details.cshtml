@@ -1,0 +1,114 @@
+@model QuestLog.Models.Quete
+
+@{
+    ViewData["Title"] = "Details quete";
+    var successMessage = TempData["Success"] as string;
+    var errorMessage = TempData["Error"] as string;
+    var estFavori = ViewData["EstFavori"] as bool? == true;
+}
+
+@if (successMessage != null)
+{
+    <div class="alert alert-success">@successMessage</div>
+}
+@if (errorMessage != null)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between gap-3">
+            <div>
+                <h1 class="h3">@Model.Titre</h1>
+                <p class="text-muted">@Model.Description</p>
+            </div>
+            <span class="badge text-bg-secondary align-self-start">@(Model.EstMathematique ? "Mathematique" : "Culture")</span>
+        </div>
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Difficulte</dt>
+            <dd class="col-sm-9">@Model.Difficulty</dd>
+            <dt class="col-sm-3">Categorie</dt>
+            <dd class="col-sm-9">@(Model.EstMathematique ? "Question mathematique" : "Question de culture")</dd>
+            <dt class="col-sm-3">XP minimum</dt>
+            <dd class="col-sm-9">@Model.GetValeurQuete()</dd>
+            @if (!Model.EstMathematique)
+            {
+                <dt class="col-sm-3">Reponses</dt>
+                <dd class="col-sm-9">
+                    <div>A. @Model.ReponseA</div>
+                    <div>B. @Model.ReponseB</div>
+                    <div>C. @Model.ReponseC</div>
+                    <div>D. @Model.ReponseD</div>
+                    <div class="fw-semibold mt-2">Bonne reponse : @Model.BonneReponse</div>
+                </dd>
+            }
+        </dl>
+    </div>
+    <div class="card-footer d-flex gap-2">
+        @if (User.IsInRole("Joueur"))
+        {
+            @if (successMessage != null)
+            {
+                <a class="btn btn-primary" asp-action="AutreQuete" asp-route-id="@Model.Id">Essayer une autre quete</a>
+            }
+            else
+            {
+                <a class="btn btn-primary" asp-action="Accomplir" asp-route-id="@Model.Id">Accomplir</a>
+            }
+        }
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="btn btn-outline-secondary" asp-action="Edit" asp-route-id="@Model.Id">Modifier</a>
+        }
+        <a class="btn btn-outline-secondary" asp-action="Index">Retour</a>
+    </div>
+</div>
+
+@if (User.IsInRole("Joueur"))
+{
+    <div class="row g-3 mt-3">
+        <div class="col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5">Favori</h2>
+                    <p class="text-muted">Gardez cette quete dans votre liste personnelle.</p>
+                </div>
+                <div class="card-footer">
+                    @if (estFavori)
+                    {
+                        <form asp-action="SupprimerFavori" asp-route-id="@Model.Id" method="post">
+                            <button class="btn btn-outline-danger w-100" type="submit">Supprimer des favoris</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form asp-action="AjouterFavori" asp-route-id="@Model.Id" method="post">
+                            <button class="btn btn-outline-primary w-100" type="submit">Ajouter aux favoris</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="card h-100">
+                <form asp-action="Signaler" asp-route-id="@Model.Id" method="post">
+                    <div class="card-body">
+                        <h2 class="h5">Signaler cette quete</h2>
+                        <div class="mb-3">
+                            <label for="motif" class="form-label">Motif</label>
+                            <input id="motif" name="motif" class="form-control" maxlength="80" />
+                        </div>
+                        <div>
+                            <label for="description" class="form-label">Description</label>
+                            <textarea id="description" name="description" class="form-control" rows="3" maxlength="500"></textarea>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-outline-warning" type="submit">Envoyer le signalement</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}

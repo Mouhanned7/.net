@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Badge culture">
+  <rect width="128" height="128" rx="24" fill="#edfdf8"/>
+  <path d="M34 31h42c10 0 18 8 18 18v48H52c-10 0-18-8-18-18V31z" fill="#18a0a8"/>
+  <path d="M46 47h33M46 61h33M46 75h22" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M87 39h7c5 0 9 4 9 9v49" stroke="#3157d5" stroke-width="8" stroke-linecap="round"/>
+</svg>
